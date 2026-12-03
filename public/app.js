@@ -40,6 +40,7 @@ form.addEventListener("submit", async (e) => {
   const id = document.getElementById("usuarioId").value;
   const nombre = document.getElementById("nombre").value;
   const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
 
   if (id) {
     await fetch("/api/usuarios/" + id, {
@@ -51,7 +52,7 @@ form.addEventListener("submit", async (e) => {
     await fetch("/api/usuarios", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre, email })
+      body: JSON.stringify({ nombre, email, password })
     });
   }
 

@@ -1,4 +1,4 @@
-// server principal del crud de usuarios
+ï»¿// server principal del crud de usuarios
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +10,7 @@ const ARCHIVO_DATOS = path.join(__dirname, "usuarios.json");
 app.use(express.json());
 app.use(express.static("public"));
 
-// formatea la fecha como dia, mes, año, ya que antes quedaba mal con toString()
+// formatea la fecha como dd/mm/yyyy, antes quedaba mal con toString()
 function formatearFecha(fecha) {
   const dia = String(fecha.getDate()).padStart(2, "0");
   const mes = String(fecha.getMonth() + 1).padStart(2, "0");
@@ -28,6 +28,25 @@ function leerUsuarios() {
 function guardarUsuarios(usuarios) {
   fs.writeFileSync(ARCHIVO_DATOS, JSON.stringify(usuarios, null, 2));
 }
+
+// login real contra el json de usuarios
+app.post("/api/login", (req, res) => {
+  const email = req.body.email;
+  const password = req.body.password;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: "email y password son obligatorios" });
+  }
+
+  const usuarios = leerUsuarios();
+  const usuario = usuarios.find(u => u.email === email && u.password === password);
+
+  if (!usuario) {
+    return res.status(401).json({ error: "email o password incorrectos" });
+  }
+
+  res.json({ mensaje: "login correcto", nombre: usuario.nombre });
+});
 
 // obtener todos los usuarios
 app.get("/api/usuarios", (req, res) => {
@@ -47,11 +66,21 @@ app.get("/api/usuarios/:id", (req, res) => {
 
 // crear usuario nuevo
 app.post("/api/usuarios", (req, res) => {
+  // validacion basica de los campos
+  if (!req.body.nombre || !req.body.email || !req.body.password) {
+    return res.status(400).json({ error: "nombre, email y password son obligatorios" });
+  }
+  if (!req.body.email.includes("@")) {
+    return res.status(400).json({ error: "email no valido" });
+  }
   const usuarios = leerUsuarios();
   const nuevoUsuario = {
     id: Date.now().toString(),
     nombre: req.body.nombre,
-    email: req.body.email
+    email: req.body.email,
+    password: req.body.password,
+    membresia: "gratis",
+    fechaRegistro: formatearFecha(new Date())
   };
   usuarios.push(nuevoUsuario);
   guardarUsuarios(usuarios);
@@ -60,6 +89,10 @@ app.post("/api/usuarios", (req, res) => {
 
 // actualizar usuario
 app.put("/api/usuarios/:id", (req, res) => {
+  // validacion basica de los campos
+  if (!req.body.nombre || !req.body.email) {
+    return res.status(400).json({ error: "nombre y email son obligatorios" });
+  }
   const usuarios = leerUsuarios();
   const index = usuarios.findIndex(u => u.id === req.params.id);
   if (index === -1) {
@@ -106,7 +139,3 @@ app.get("/api/dashboard", (req, res) => {
 app.listen(PUERTO, () => {
   console.log("servidor corriendo en puerto " + PUERTO);
 });
-
-
-
-

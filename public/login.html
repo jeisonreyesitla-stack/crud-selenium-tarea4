@@ -1,4 +1,4 @@
-﻿<!-- pagina de login simple -->
+﻿<!-- pagina de login real contra el json de usuarios -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,22 +9,33 @@
 <body>
   <h1>Iniciar Sesion</h1>
   <form id="formLogin">
-    <input type="text" id="usuarioLogin" placeholder="Usuario" required>
+    <input type="email" id="emailLogin" placeholder="Email" required>
     <input type="password" id="passwordLogin" placeholder="Password" required>
     <button type="submit">Entrar</button>
   </form>
   <p id="mensajeLogin"></p>
 
   <script>
-    // logica simple de login, de prueba
+    // logica de login real, valida contra el backend
     const formLogin = document.getElementById("formLogin");
-    formLogin.addEventListener("submit", (e) => {
+    formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const usuario = document.getElementById("usuarioLogin").value;
-      // validacion basica, de prueba
-      if (usuario.length > 0) {
-        document.getElementById("mensajeLogin").innerText = "bienvenido " + usuario;
+      const email = document.getElementById("emailLogin").value;
+      const password = document.getElementById("passwordLogin").value;
+
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById("mensajeLogin").innerText = "bienvenido " + data.nombre;
         window.location.href = "index.html";
+      } else {
+        document.getElementById("mensajeLogin").innerText = data.error;
       }
     });
   </script>
