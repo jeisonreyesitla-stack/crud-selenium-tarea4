@@ -6,5 +6,13 @@
     "password": "123456789",
     "membresia": "gratis",
     "fechaRegistro": "02/12/2026"
+  },
+  {
+    "id": "1796263789655",
+    "nombre": "Usuario Prueba",
+    "email": "prueba@test.com",
+    "password": "clave123",
+    "membresia": "gratis",
+    "fechaRegistro": "02/12/2026"
   }
 ]
