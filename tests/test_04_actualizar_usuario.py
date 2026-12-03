@@ -15,7 +15,7 @@ def test_actualizar_usuario_camino_feliz(navegador):
 
     navegador.get(URL_BASE + "/index.html")
     time.sleep(1)
-    navegador.find_element(By.XPATH, "//button[text()='"'"'Editar'"'"']").click()
+    navegador.find_element(By.XPATH, "//button[text()='Editar']").click()
     time.sleep(1)
 
     campo_nombre = navegador.find_element(By.ID, "nombre")
@@ -32,7 +32,7 @@ def test_actualizar_usuario_camino_feliz(navegador):
 def test_actualizar_usuario_email_vacio(navegador):
     navegador.get(URL_BASE + "/index.html")
     time.sleep(1)
-    navegador.find_element(By.XPATH, "//button[text()='"'"'Editar'"'"']").click()
+    navegador.find_element(By.XPATH, "//button[text()='Editar']").click()
     time.sleep(1)
 
     campo_email = navegador.find_element(By.ID, "email")
@@ -48,7 +48,7 @@ def test_actualizar_usuario_email_vacio(navegador):
 def test_actualizar_usuario_nombre_largo(navegador):
     navegador.get(URL_BASE + "/index.html")
     time.sleep(1)
-    navegador.find_element(By.XPATH, "//button[text()='"'"'Editar'"'"']").click()
+    navegador.find_element(By.XPATH, "//button[text()='Editar']").click()
     time.sleep(1)
 
     nombre_largo = "Nombre " + ("X" * 100)

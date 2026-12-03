@@ -17,7 +17,7 @@ def test_eliminar_usuario_camino_feliz(navegador):
     time.sleep(1)
 
     filas_antes = len(navegador.find_elements(By.CSS_SELECTOR, "#tablaUsuarios tbody tr"))
-    navegador.find_element(By.XPATH, "//button[text()='"'"'Borrar'"'"']").click()
+    navegador.find_element(By.XPATH, "//button[text()='Borrar']").click()
     time.sleep(1)
     filas_despues = len(navegador.find_elements(By.CSS_SELECTOR, "#tablaUsuarios tbody tr"))
 
@@ -28,7 +28,7 @@ def test_eliminar_usuario_camino_feliz(navegador):
 def test_eliminar_usuario_no_reaparece(navegador):
     navegador.get(URL_BASE + "/index.html")
     time.sleep(1)
-    navegador.find_element(By.XPATH, "//button[text()='"'"'Borrar'"'"']").click()
+    navegador.find_element(By.XPATH, "//button[text()='Borrar']").click()
     time.sleep(1)
 
     navegador.get(URL_BASE + "/index.html")
@@ -42,11 +42,11 @@ def test_eliminar_todos_los_usuarios(navegador):
     navegador.get(URL_BASE + "/index.html")
     time.sleep(1)
 
-    botones_borrar = navegador.find_elements(By.XPATH, "//button[text()='"'"'Borrar'"'"']")
+    botones_borrar = navegador.find_elements(By.XPATH, "//button[text()='Borrar']")
     while len(botones_borrar) > 0:
         botones_borrar[0].click()
         time.sleep(1)
-        botones_borrar = navegador.find_elements(By.XPATH, "//button[text()='"'"'Borrar'"'"']")
+        botones_borrar = navegador.find_elements(By.XPATH, "//button[text()='Borrar']")
 
     # la tabla debe seguir presente aunque este vacia
     tabla = navegador.find_element(By.ID, "tablaUsuarios")
