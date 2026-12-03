@@ -3,9 +3,11 @@ import pytest
 import os
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
 
 URL_BASE = "http://localhost:3000"
 CARPETA_CAPTURAS = os.path.join(os.path.dirname(__file__), "..", "capturas")
+RUTA_CHROMEDRIVER = os.path.join(os.path.dirname(__file__), "..", "driver", "chromedriver.exe")
 
 
 # crea el navegador antes de cada prueba y lo cierra despues
@@ -13,7 +15,8 @@ CARPETA_CAPTURAS = os.path.join(os.path.dirname(__file__), "..", "capturas")
 def navegador():
     opciones = Options()
     opciones.add_argument("--start-maximized")
-    driver = webdriver.Chrome(options=opciones)
+    servicio = Service(executable_path=RUTA_CHROMEDRIVER)
+    driver = webdriver.Chrome(service=servicio, options=opciones)
     yield driver
     driver.quit()
 
